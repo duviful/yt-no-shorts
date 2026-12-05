@@ -11,11 +11,13 @@ It has no settings, keeps no data and makes no network requests. It can only acc
 
 Works in Chrome, Chromium and other Chromium-based browsers (version 105 or later) on any OS.
 
-1. Clone this repository.
+1. Download `no-shorts-<version>.zip` from the [latest release](https://github.com/duviful/yt-no-shorts/releases/latest) and unzip it into a folder you'll keep (Chrome loads the extension from there).
 2. Open `chrome://extensions` and switch on **Developer mode**.
-3. Click **Load unpacked** and select the `extension/` folder.
+3. Click **Load unpacked** and select the unzipped folder.
 
-To update, run `git pull` and click the reload icon on the extension's card in `chrome://extensions`.
+To update, unzip the new release over the same folder and click the reload icon on the extension's card in `chrome://extensions`.
+
+To run the latest unreleased code instead, clone the repository and load its `extension/` folder; update with `git pull` and the reload icon.
 
 ## Layout
 
@@ -29,7 +31,7 @@ To update, run `git pull` and click the reload icon on the extension's card in `
 | `assets/icon.svg`, `assets/icon-small.svg` | Icon sources: the first for 48 and 128 px, the second (no padding, simpler) for 16 and 32 px. |
 | `scripts/render-icons.sh` | Renders the PNG icons from the SVG sources. |
 | `scripts/validate.py` | Checks the manifest, referenced files, icon sizes, redirect rules and CSS syntax. Runs in CI. |
-| `scripts/package.sh` | Builds a zip of `extension/` for uploading to the Chrome Web Store. |
+| `scripts/package.sh` | Builds the release zip of `extension/`. |
 
 ## When YouTube changes its layout
 
@@ -53,13 +55,18 @@ scripts/validate.py
 
 CI (`.github/workflows/validate.yml`) runs this on every pull request and push to `main`, along with a JavaScript syntax check, `shellcheck` and a package build. Dependabot keeps the workflow's actions up to date. CI can't tell whether the selectors still match YouTube's current layout; that is checked by using the extension.
 
-## Packaging
+## Releasing
 
-```sh
-scripts/package.sh
-```
+1. In a pull request, bump `version` in `extension/manifest.json` and merge it.
+2. Tag the merged commit on `main` and push the tag:
 
-Writes `dist/no-shorts-<version>.zip`, ready to upload.
+   ```sh
+   git tag v<version> && git push origin v<version>
+   ```
+
+The release workflow (`.github/workflows/release.yml`) checks that the tag matches the manifest version and is on `main`, runs the checks, and publishes a GitHub release with the zip and its SHA-256 checksum. The same zip is what gets uploaded to the Chrome Web Store.
+
+To build the zip locally, run `scripts/package.sh`; it writes `dist/no-shorts-<version>.zip`.
 
 ## Contributing
 
