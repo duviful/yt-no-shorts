@@ -1,0 +1,22 @@
+{
+  "manifest_version": 3,
+  "name": "No Shorts for YouTube",
+  "version": "0.1.0",
+  "description": "Hides YouTube Shorts and opens Shorts links in the normal video player.",
+  "minimum_chrome_version": "105",
+  "host_permissions": ["*://www.youtube.com/*", "*://m.youtube.com/*"],
+  "permissions": ["declarativeNetRequestWithHostAccess"],
+  "declarative_net_request": {
+    "rule_resources": [
+      { "id": "shorts_redirect", "enabled": true, "path": "rules.json" }
+    ]
+  },
+  "content_scripts": [
+    {
+      "matches": ["*://www.youtube.com/*", "*://m.youtube.com/*"],
+      "run_at": "document_start",
+      "css": ["hide.css"],
+      "js": ["content.js"]
+    }
+  ]
+}
