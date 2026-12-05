@@ -25,11 +25,24 @@ To update, run `git pull` and click the reload icon on the extension's card in `
 | `extension/hide.css` | Selectors for every Shorts element that gets hidden. |
 | `extension/content.js` | Redirects Shorts pages and links to the normal player during in-page navigation. |
 | `extension/rules.json` | Redirects Shorts URLs opened directly (typed, bookmarked or from another site). |
+| `extension/icons/` | Rendered icons (16, 32, 48, 128 px). |
+| `assets/icon.svg`, `assets/icon-small.svg` | Icon sources: the first for 48 and 128 px, the second (no padding, simpler) for 16 and 32 px. |
+| `scripts/render-icons.sh` | Renders the PNG icons from the SVG sources. |
 | `scripts/package.sh` | Builds a zip of `extension/` for uploading to the Chrome Web Store. |
 
 ## When YouTube changes its layout
 
 If Shorts start reappearing, open DevTools on the page, find the element wrapping the Shorts item, and add a selector for it to `extension/hide.css`. Prefer matching on links to `/shorts/` (`:has(a[href^="/shorts/"])`) over YouTube's internal class names, since those change more often.
+
+## Icons
+
+After editing an SVG in `assets/`, re-render the PNGs:
+
+```sh
+scripts/render-icons.sh
+```
+
+Requires `rsvg-convert` (librsvg).
 
 ## Packaging
 

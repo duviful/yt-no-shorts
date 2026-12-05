@@ -7,5 +7,5 @@ out="$root/dist/no-shorts-$version.zip"
 
 mkdir -p "$root/dist"
 rm -f "$out"
-(cd "$root/extension" && zip -qr -X "$out" .)
+(cd "$root/extension" && zip -qr -X "$out" . -x "_metadata/*")
 echo "$out"
