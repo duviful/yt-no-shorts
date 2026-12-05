@@ -1,0 +1,28 @@
+name: Validate
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Check extension files
+        run: python3 scripts/validate.py
+
+      - name: Check JavaScript syntax
+        run: node --check extension/content.js
+
+      - name: Lint shell scripts
+        run: shellcheck scripts/*.sh
+
+      - name: Build package
+        run: scripts/package.sh

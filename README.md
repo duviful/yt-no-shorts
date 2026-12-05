@@ -28,6 +28,7 @@ To update, run `git pull` and click the reload icon on the extension's card in `
 | `extension/icons/` | Rendered icons (16, 32, 48, 128 px). |
 | `assets/icon.svg`, `assets/icon-small.svg` | Icon sources: the first for 48 and 128 px, the second (no padding, simpler) for 16 and 32 px. |
 | `scripts/render-icons.sh` | Renders the PNG icons from the SVG sources. |
+| `scripts/validate.py` | Checks the manifest, referenced files, icon sizes, redirect rules and CSS syntax. Runs in CI. |
 | `scripts/package.sh` | Builds a zip of `extension/` for uploading to the Chrome Web Store. |
 
 ## When YouTube changes its layout
@@ -43,6 +44,14 @@ scripts/render-icons.sh
 ```
 
 Requires `rsvg-convert` (librsvg).
+
+## Checks
+
+```sh
+scripts/validate.py
+```
+
+CI (`.github/workflows/validate.yml`) runs this on every pull request and push to `main`, along with a JavaScript syntax check, `shellcheck` and a package build. Dependabot keeps the workflow's actions up to date. CI can't tell whether the selectors still match YouTube's current layout; that is checked by using the extension.
 
 ## Packaging
 
