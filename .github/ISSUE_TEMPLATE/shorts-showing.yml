@@ -1,0 +1,40 @@
+name: Shorts still showing
+description: Shorts appear somewhere they should be hidden, or a Shorts link didn't open in the normal player.
+labels: [selectors]
+body:
+  - type: input
+    id: url
+    attributes:
+      label: Page URL
+      description: The YouTube page where Shorts appeared.
+      placeholder: https://www.youtube.com/...
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What you see
+      description: Where on the page the Shorts are. A screenshot helps most; you can paste it here.
+    validations:
+      required: true
+  - type: input
+    id: browser
+    attributes:
+      label: Browser and version
+      placeholder: Chrome 143
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Extension version
+      description: Shown on the extension's card in chrome://extensions.
+      placeholder: 0.2.0
+    validations:
+      required: true
+  - type: textarea
+    id: html
+    attributes:
+      label: Element HTML (optional)
+      description: If you can, right-click the Shorts item → Inspect, then copy the outer HTML of the element wrapping it.
+      render: html

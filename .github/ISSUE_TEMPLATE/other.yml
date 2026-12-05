@@ -1,0 +1,10 @@
+name: Other problem or idea
+description: Something else that's broken, or a suggestion.
+body:
+  - type: textarea
+    id: description
+    attributes:
+      label: Description
+      description: What happened or what you'd like, and why. For bugs, include your browser version and the extension version.
+    validations:
+      required: true

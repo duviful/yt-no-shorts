@@ -61,6 +61,10 @@ scripts/package.sh
 
 Writes `dist/no-shorts-<version>.zip`, ready to upload.
 
+## Contributing
+
+See [CONTRIBUTING.md](CONTRIBUTING.md). To report Shorts that still show, open an issue with the **Shorts still showing** template. Report security problems privately as described in [SECURITY.md](SECURITY.md).
+
 ## License
 
 MIT, see [LICENSE](LICENSE).
